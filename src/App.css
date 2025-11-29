@@ -1,0 +1,951 @@
+/* ===================================================
+   🌙 GLOBAL STYLES
+=================================================== */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0f0f0f;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ===================================================
+   🌐 APP & PARTICLES
+=================================================== */
+.App {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+#tsparticles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===================================================
+   🧭 NAVBAR
+=================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(20, 20, 30, 0.85);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+  font-weight: 700;
+  color: #00ff99;
+  font-size: 1.3rem;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #00ff99;
+  transform: translateY(-2px);
+}
+
+/* Burger Menu */
+.burger {
+  display: none;
+  cursor: pointer;
+}
+
+.burger div {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  margin: 5px;
+  transition: all 0.3s ease;
+}
+
+/* Responsive Navbar */
+@media screen and (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 220px;
+    background-color: rgba(20, 20, 30, 0.95);
+    padding-top: 5rem;
+    gap: 1.5rem;
+    transition: right 0.3s ease-in-out;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links li {
+    text-align: center;
+    width: 100%;
+  }
+
+  .burger {
+    display: block;
+  }
+}
+
+/* ===================================================
+   💫 HERO SECTION (Glassmorphism + Particles)
+=================================================== */
+
+.hero-section {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem; /* space between image & card */
+  overflow: hidden;
+  padding: 0 2rem;
+  flex-wrap: wrap;
+}
+
+/* Left: Profile Image */
+.hero-image img {
+  width: 300px;
+  height: auto;
+  border-radius: 50%;
+  border: 4px solid #00ff99;
+  box-shadow: 0 0 25px rgba(0, 255, 153, 0.3);
+  animation: fadeIn 1s ease forwards;
+}
+
+/* Right: Intro Card */
+.hero-card {
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3rem 4rem;
+  border-radius: 2rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+  animation: fadeIn 1.2s ease forwards;
+  max-width: 600px;
+}
+
+/* Hero Text */
+.hero-name {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.hero-title {
+  font-size: 1.5rem;
+  color: #ccc;
+  margin: 1rem 0;
+}
+
+.hero-intro {
+  font-size: 1.1rem;
+  color: #fff; /* clear white text */
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  animation: fadeInUp 1.2s ease-in-out;
+}
+
+.highlight {
+  color: #00ff99;
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-outline {
+  padding: 0.9rem 2.3rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  margin-right: 1rem;
+}
+
+.btn-primary {
+  background-color: #00ff99;
+  color: #000;
+}
+
+.btn-primary:hover {
+  background-color: #00cc7a;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 2px solid #00ff99;
+  color: #00ff99;
+}
+
+.btn-outline:hover {
+  background-color: #00ff99;
+  color: #000;
+  transform: translateY(-2px);
+}
+
+/* Social Icons */
+.hero-socials {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.hero-socials a {
+  color: #00ff99;
+  font-size: 1.8rem;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.hero-socials a:hover {
+  transform: scale(1.2);
+  color: #ffffff;
+}
+
+/* Typing Cursor */
+.cursor {
+  display: inline-block;
+  margin-left: 4px;
+  color: #00ff99;
+  animation: blink 0.8s infinite;
+}
+
+/* Animations */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section {
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .hero-image img {
+    width: 200px;
+  }
+
+  .hero-card {
+    padding: 2rem;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    margin: 0.5rem 0;
+  }
+
+  .hero-socials {
+    justify-content: center;
+  }
+}
+
+
+/* ===================================================
+   ⚙️ SKILLS SECTION (Popup Animation)
+=================================================== */
+
+.skills-explosion {
+  text-align: center;
+  padding: 5rem 0;
+  background: linear-gradient(135deg, #121212, #0f0f0f); /* same as projects section */
+}
+
+.skills-btn {
+  background-color: #00ff99;
+  color: #000;
+  font-weight: 700;
+  padding: 1rem 2.5rem;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+  box-shadow: 0 0 8px #00ff99;
+}
+
+.skills-btn:hover {
+  transform: translateY(-2px);
+  background-color: #00cc7a;
+  box-shadow: 0 0 16px #00ff99, 0 0 32px #00ff99;
+}
+
+.skills-bubbles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 2rem;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.skills-bubbles.active {
+  opacity: 1;
+}
+
+.bubble {
+  background: rgba(0, 255, 153, 0.15); /* subtle neon bubble */
+  color: #ffffff; /* crisp white text */
+  padding: 0.8rem 1.2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: center;
+  box-shadow: 0 0 12px rgba(0, 255, 153, 0.4);
+  transition: transform 0.4s ease, box-shadow 0.3s ease;
+  animation: popIn 0.6s ease forwards;
+}
+
+.bubble:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 20px rgba(0, 255, 153, 0.6);
+}
+
+/* Pop/explode animation */
+@keyframes popIn {
+  0% {
+    transform: scale(0.3) translate(0, 0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) translate(0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+/* Stagger animation delay for realistic explosion */
+.skills-bubbles .bubble:nth-child(1) { animation-delay: 0s; }
+.skills-bubbles .bubble:nth-child(2) { animation-delay: 0.05s; }
+.skills-bubbles .bubble:nth-child(3) { animation-delay: 0.1s; }
+.skills-bubbles .bubble:nth-child(4) { animation-delay: 0.15s; }
+/* continue for all bubbles */
+
+
+
+/* ===================================================
+   💻 PROJECTS SECTION (Dark Theme Match)
+================================================= */
+
+
+.projects-section {
+  padding: 5rem 10%;
+  background: linear-gradient(135deg, #121212, #0f0f0f);
+  color: white;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #00ff99;
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  color: #bbb;
+  font-size: 1.1rem;
+  margin-bottom: 2.5rem;
+}
+
+/* ---------------- Glass Form ---------------- */
+.glass-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 2rem;
+}
+
+.glass-form input {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  flex: 1 1 220px;
+}
+
+.glass-form input::placeholder {
+  color: #bbb;
+}
+
+.glass-form .btn-primary {
+  flex: 0 0 auto;
+  background: #00ff99;
+  color: #000;
+  font-weight: 600;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.glass-form .btn-primary:hover {
+  background: #00cc7a;
+  transform: scale(1.05);
+}
+
+/* ---------------- Project Cards ---------------- */
+.projects-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.glass-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 1.2rem;
+  width: 280px;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0, 255, 153, 0.2);
+}
+
+.project-title {
+  color: #00ff99;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.project-description {
+  color: #ccc;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.tech-stack {
+  margin-bottom: 1rem;
+}
+
+.tech {
+  display: inline-block;
+  background: rgba(0, 255, 153, 0.15);
+  color: #00ff99;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  margin: 0.2rem;
+}
+
+/* ---------------- No Projects Text ---------------- */
+.no-projects {
+  color: #888;
+  font-size: 1rem;
+}
+
+/* ---------------- Card Actions (Edit/Delete) ---------------- */
+.card-actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.card-actions button {
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1rem;
+  font-variant:normal;
+  border-radius: 9px;
+  padding: 2px 4px;
+  cursor: auto;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.card-actions button:hover {
+  transform: scale(1.2);
+}
+
+/* Edit button */
+
+.edit-btn {
+  color: lightcyan;
+  background-color: transparent;
+  border: 1px lightcyan;
+  border-radius: 3px;
+  padding: 2px 6px; /* small padding */
+  font-size: 9px; 
+  cursor: auto;
+  transition: all 0.2s ease;
+}
+
+.edit-btn:hover {
+  background-color: lightcyan;
+  color: #000;
+}
+
+/* Delete button */
+
+.delete-btn {
+  
+  background-color: lightcoral;
+  border: 1px solid #ff5555;
+  border-radius: 2px;
+  padding: 0px 4px;
+  font-size: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+  background-color:lightcoral;
+  color: #000;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px; /* space between buttons */
+  align-items: center; /* vertical alignment */
+}
+
+
+/* ===================================================
+   ✉️ CONTACT SECTION
+=================================================== */
+
+.contact-section {
+  padding: 5rem 10%;
+  background: rgba(0, 0, 0, 0.25); /* semi-transparent like project card */
+  backdrop-filter: blur(12px);      /* glass effect */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.2rem;
+  color: white;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 255, 153, 0.15); /* subtle glow */
+}
+
+.contact-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.contact-section .btn {
+  background-color: #00ff99;
+  color: #000;
+  padding: 0.75rem 1.5rem;
+  border-radius: 1.2rem;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 8px #00ff99; /* subtle neon effect */
+}
+
+.contact-section .btn:hover {
+  transform: translateY(-2px);
+  background-color: #00cc7a;
+  box-shadow: 0 0 16px #00ff99, 0 0 32px #00ff99;
+}
+
+/* ===================================================
+   ⚫ FOOTER
+=================================================== */
+.footer {
+  text-align: center;
+  padding: 2rem 0;
+  background-color: #111;
+  color: #ccc;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ===================================================
+   📱 RESPONSIVE
+=================================================== */
+@media (max-width: 768px) {
+  .hero-card {
+    padding: 2rem;
+  }
+
+  .hero-name {
+    font-size: 2.3rem;
+  }
+
+  .hero-title {
+    font-size: 1.2rem;
+  }
+
+  .skills-bubbles {
+    gap: 0.8rem;
+  }
+
+  .project-card {
+    width: 90%;
+  }
+}
+
+
+
+/* ---------------- SKILLS ------------------ */
+.skills-bubbles .bubble {
+  min-width: 150px;
+  max-width: 200px;
+  text-align: center;
+  padding: 1rem;
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+ }
+
+.skills-bubbles .bubble:hover {
+  transform: scale(1.05) translateY(-5px);
+} 
+
+/*  */
+
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.skill-card {
+  width: 220px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+
+/* ---- Education & Experience Section ---- */
+
+.education-experience-section {
+  padding: 5rem 10%;
+  text-align: center;
+  background: linear-gradient(135deg, #121212, #0f0f0f);
+  color: white;
+}
+
+/* Section title */
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #00ff99;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+}
+
+/* Card layout */
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch; /* ensures equal height alignment */
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+/* Glass card base */
+.glass-card {
+  flex: 1 1 320px;
+  max-width: 450px;
+  min-height: 420px; /* slightly taller for education balance */
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 1.2rem;
+  text-align: left;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.8s ease;
+  opacity: 0;
+  animation: fadeInCard 1.2s forwards;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Subtle entrance delay */
+.glass-card:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.glass-card:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+/* Animation */
+@keyframes fadeInCard {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Hover effects */
+.glass-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0, 255, 153, 0.25);
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .cards-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .glass-card {
+    max-width: 90%;
+    min-height: auto;
+  }
+}
+
+/* ======================
+   EXPERIENCE STYLING
+====================== */
+.experience-item strong {
+  color: #00ff99;
+  font-weight: 600;
+}
+
+.experience-item em {
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.experience-item ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+.experience-item li {
+  color: #ccc;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  line-height: 1.4;
+}
+
+/* ======================
+   EDUCATION ENHANCEMENTS
+====================== */
+
+/* Divider between info & summary */
+.divider {
+  border: none;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 1rem 0;
+}
+
+/* Education description */
+.edu-summary {
+  color: #ccc;
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+  line-height: 1.4;
+}
+
+/* Bullet points for coursework or highlights */
+.edu-list {
+  list-style: disc;
+  padding-left: 1.2rem;
+  color: #bbb;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.edu-list li {
+  margin-bottom: 0.4rem;
+}
+
+/* Subtle animation for consistency */
+.glass-card h3 {
+  color: #00ff99;
+  margin-bottom: 0.8rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+}
+
+.glass-card p strong {
+  color: #ffffff;
+}
+
+
+/* ---- Animated Avatar (existing) ---- */
+
+.animated-avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  animation: smileyEntrance 2.5s ease-in-out forwards;
+  transform-origin: bottom center;
+}
+
+@keyframes smileyEntrance {
+  0% {
+    transform: scale(0.8) rotate(0deg);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(1.1) rotate(10deg);
+    opacity: 1;
+  }
+  60% {
+    transform: scale(1) rotate(-10deg);
+  }
+  80% {
+    transform: scale(1.05) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animated-avatar:hover {
+  animation: wave 1.5s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(8deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(-8deg); }
+  100% { transform: rotate(0deg); }
+}
+
+
+/* -------- CERTIFICATES ----------- */
+.certificates-section {
+  padding: 5rem 10%;
+  text-align: center;
+  background: linear-gradient(135deg, #121212, #0f0f0f);
+  color: white;
+}
+
+.certificate-card {
+  flex: 1 1 280px;
+  max-width: 350px;
+  min-height: 200px;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.8rem;
+  border-radius: 1.2rem;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.8s ease;
+  opacity: 0;
+  animation: fadeInCard 1.2s forwards;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.certificate-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0, 255, 153, 0.25);
+}
+
+.cert-link {
+  color: #00ff99;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.cert-link:hover {
+  text-decoration: underline;
+}
+
+/* Reuse cards-container from previous section */
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cards-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .certificate-card {
+    max-width: 90%;
+    min-height: auto;
+  }
+}
